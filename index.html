@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171914">
+  <meta name="description" content="VIOLENT_SHOP — спортивная обувь, одежда и товары для города и активного отдыха.">
+  <title>VIOLENT_SHOP — экипировка для движения</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">БЕСПЛАТНАЯ ДОСТАВКА ОТ 7 000 ₽ <span>·</span> НОВАЯ КОЛЛЕКЦИЯ УЖЕ ЗДЕСЬ</div>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="VIOLENT SHOP — главная">VIOLENT<span>_</span>SHOP</a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a><a href="#brands">Бренды</a><a href="#about">О магазине</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" aria-label="Поиск товаров"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти товар" autocomplete="off"></label>
+      <button class="cart-open" id="openCart" type="button" aria-label="Открыть корзину">Корзина <span id="cartCount">0</span></button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> SPORT · STREET · OUTDOOR</p>
+        <h1>Двигайся<br>по-своему<span>.</span></h1>
+        <p class="hero-description">Кроссовки, одежда и экипировка для города, тренировок и больших маршрутов.</p>
+        <a class="button button-lime" href="#catalog">Смотреть каталог <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span>01 / 03</span><span>СОБЕРИ СВОЙ МАРШРУТ</span></div>
+      </div>
+      <div class="hero-art" aria-label="Графическая иллюстрация спортивного стиля">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-cross cross-a">×</div><div class="art-cross cross-b">×</div>
+        <div class="art-vertical">MOVE WITHOUT LIMITS</div>
+        <div class="art-card"><span>V/S</span><strong>DROP<br>001</strong><small>НАЙДИ СВОЙ ТЕМП</small></div>
+        <div class="art-sticker">NEW<br>SEASON</div>
+      </div>
+    </section>
+    <section class="ticker" aria-label="Популярные категории"><div>КРОССОВКИ <span>✳</span> ОДЕЖДА <span>✳</span> АКСЕССУАРЫ <span>✳</span> OUTDOOR <span>✳</span> КРОССОВКИ <span>✳</span> ОДЕЖДА <span>✳</span> АКСЕССУАРЫ <span>✳</span> OUTDOOR <span>✳</span></div></section>
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">ВЫБИРАЙ СВОЁ</p><h2>Каталог<span>.</span></h2></div><p class="catalog-count" id="resultCount">Товары</p></div>
+      <div class="filter-row">
+        <div class="category-filters" id="categoryFilters" aria-label="Фильтр по категориям">
+          <button class="filter-chip active" data-category="Все" type="button">Все товары</button>
+          <button class="filter-chip" data-category="Обувь" type="button">Обувь</button>
+          <button class="filter-chip" data-category="Одежда" type="button">Одежда</button>
+          <button class="filter-chip" data-category="Аксессуары" type="button">Аксессуары</button>
+          <button class="filter-chip" data-category="Outdoor" type="button">Outdoor</button>
+        </div>
+        <label class="sort-control">Сортировка<select id="sortSelect" aria-label="Сортировка товаров"><option value="featured">Сначала популярное</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
+      </div>
+      <div class="brand-section" id="brands"><span class="brand-title">БРЕНДЫ</span><div class="brand-filters" id="brandFilters" aria-label="Фильтр по брендам"></div></div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-results" id="emptyResults" hidden><strong>Ничего не найдено</strong><span>Попробуй изменить запрос или сбросить фильтры.</span></div>
+    </section>
+    <section class="about-strip" id="about">
+      <div><span class="about-number">01</span><h3>Выбирай движение</h3><p>Обувь и одежда для зала, улицы и отдыха.</p></div>
+      <div><span class="about-number">02</span><h3>Собирай комплект</h3><p>Подбирай вещи разных брендов в одном месте.</p></div>
+      <div><span class="about-number">03</span><h3>Будь на маршруте</h3><p>Каталог легко расширить своими товарами и фото.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#top">VIOLENT<span>_</span>SHOP</a><span>SPORT · STREET · OUTDOOR</span><a href="#top">Наверх ↑</a></footer>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">ТВОЙ ВЫБОР</p><h2>Корзина<span>.</span></h2></div><button id="closeCart" class="icon-button" type="button" aria-label="Закрыть корзину">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div><button id="checkoutButton" class="button button-dark checkout-button" type="button">Перейти к оформлению <span>↗</span></button><p class="checkout-note">Демо-витрина: подключите способы оплаты и доставку для реальных заказов.</p></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
